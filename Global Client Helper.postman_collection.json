@@ -1,0 +1,1509 @@
+{
+  "info": {
+    "_postman_id": "265c12d2-bc1f-4af2-84cd-8f875d23c318",
+    "name": "Global Client Helper",
+    "description": "Purpose:A set of documented API's request that help a remote VA/EA prepare for meetings, invoices and travel with international clients.\n\n**Who's it for?**:Virtual assistants, Executive assistants,freelancers and project coordinators woking across time zones.\n\n**What's inside:**\n\n| **Folder** | **What it answers** | **Data source** |\n| --- | --- | --- |\n| Money Desk | What is the invoice in KES today worth, or in a past date? | Frank-futer,ExchangeRate-API and Fawaz Ahmed's currency API |\n| Holiday Desk | Is the client's country on a public holiday? | Nager.Date |\n| Time and Weather Desk | What time & weather is it for the client? | Open-Meteo |\n\n**How to use it:**Open any request, click Send and Read the response.\n\nNo account/API key needed.\n\n**Created by:**Muthiani Laureen Mwende",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60962414",
+    "_collection_link": "https://go.postman.co/collection/60962414-265c12d2-bc1f-4af2-84cd-8f875d23c318?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "1. Money Desk",
+      "item": [
+        {
+          "name": "Convert USD to EUR and GBP",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR,GBP",
+              "protocol": "https",
+              "host": [
+                "api",
+                "frankfurter",
+                "dev"
+              ],
+              "path": [
+                "v1",
+                "latest"
+              ],
+              "query": [
+                {
+                  "key": "base",
+                  "value": "USD"
+                },
+                {
+                  "key": "symbols",
+                  "value": "EUR,GBP"
+                }
+              ]
+            },
+            "description": "Use this when a client pays in euros or pounds and you need to compare it with the dollar.Rates by Frankfurter."
+          },
+          "response": [
+            {
+              "name": "Convert USD to EUR and GBP",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR,GBP",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "frankfurter",
+                    "dev"
+                  ],
+                  "path": [
+                    "v1",
+                    "latest"
+                  ],
+                  "query": [
+                    {
+                      "key": "base",
+                      "value": "USD"
+                    },
+                    {
+                      "key": "symbols",
+                      "value": "EUR,GBP"
+                    }
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "200"
+                },
+                {
+                  "key": "date",
+                  "value": "Sat, 19 Dec 2026 15:44:09 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "public, max-age=86400"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=1W8qQPCVjvmx3MFHlolWi8HWEibnSgup1Mdao6%2BUnQgBzBdBWnXV3A1SdH52NGEyh0jtrtAvf9ZtBrGce%2Fn09ch%2B38VZusp6c916IgEIveXeGTuxwrozciILp%2FGiT2oylCP6gKs%3D\"}]}"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "x-robots-tag",
+                  "value": "noindex"
+                },
+                {
+                  "key": "deprecation",
+                  "value": "@1779103800"
+                },
+                {
+                  "key": "link",
+                  "value": "<https://api.frankfurter.dev/v2/rates>; rel=\"successor-version\""
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"879dbfe3a7d15d845fc3426c009281a8\""
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "HIT"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6c786e9793e127e-MRS"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"amount\": 1,\n  \"base\": \"USD\",\n  \"date\": \"2026-12-18\",\n  \"rates\": {\n    \"EUR\": 0.93423,\n    \"GBP\": 0.78146\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Latest USD to KES",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://open.er-api.com/v6/latest/USD",
+              "protocol": "https",
+              "host": [
+                "open",
+                "er-api",
+                "com"
+              ],
+              "path": [
+                "v6",
+                "latest",
+                "USD"
+              ]
+            },
+            "description": "Use this to see what a US client's invoice is worth in shillings today. Rates by Exchange Rate-API."
+          },
+          "response": [
+            {
+              "name": "Latest USD to KES",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://open.er-api.com/v6/latest/USD",
+                  "protocol": "https",
+                  "host": [
+                    "open",
+                    "er-api",
+                    "com"
+                  ],
+                  "path": [
+                    "v6",
+                    "latest",
+                    "USD"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "200"
+                },
+                {
+                  "key": "server",
+                  "value": "nginx"
+                },
+                {
+                  "key": "date",
+                  "value": "Sat, 19 Dec 2026 15:45:50 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "public, max-age=3600"
+                },
+                {
+                  "key": "x-frame-options",
+                  "value": "SAMEORIGIN"
+                },
+                {
+                  "key": "x-content-type-options",
+                  "value": "NOSNIFF"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "gzip"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"result\": \"success\",\n  \"provider\": \"https://www.exchangerate-api.com\",\n  \"documentation\": \"https://www.exchangerate-api.com/docs/free\",\n  \"terms_of_use\": \"https://www.exchangerate-api.com/terms\",\n  \"time_last_update_unix\": 1797638551,\n  \"time_last_update_utc\": \"Sat, 19 Dec 2026 00:02:31 +0000\",\n  \"time_next_update_unix\": 1797726381,\n  \"time_next_update_utc\": \"Sun, 20 Dec 2026 00:26:21 +0000\",\n  \"time_eol_unix\": 0,\n  \"base_code\": \"USD\",\n  \"rates\": {\n    \"USD\": 1,\n    \"AED\": 3.6725,\n    \"AFN\": 66.835374,\n    \"ALL\": 83.418664,\n    \"AMD\": 358.400562,\n    \"ANG\": 1.79,\n    \"AOA\": 928.808048,\n    \"ARS\": 1622.943,\n    \"AUD\": 1.547724,\n    \"AWG\": 1.79,\n    \"AZN\": 1.699331,\n    \"BAM\": 1.829205,\n    \"BBD\": 2,\n    \"BDT\": 124.569347,\n    \"BGN\": 1.829205,\n    \"BHD\": 0.376,\n    \"BIF\": 3014.721524,\n    \"BMD\": 1,\n    \"BND\": 1.302169,\n    \"BOB\": 11.80093,\n    \"BRL\": 5.670663,\n    \"BSD\": 1,\n    \"BTN\": 92.469883,\n    \"BWP\": 14.763143,\n    \"BYN\": 3.026067,\n    \"BZD\": 2,\n    \"CAD\": 1.442586,\n    \"CDF\": 2281.257777,\n    \"CHF\": 0.868736,\n    \"CLF\": 0.025639,\n    \"CLP\": 1013.419495,\n    \"CNH\": 6.709307,\n    \"CNY\": 6.71033,\n    \"COP\": 3470.817003,\n    \"CRC\": 441.699389,\n    \"CUP\": 24,\n    \"CVE\": 103.126176,\n    \"CZK\": 22.915575,\n    \"DJF\": 177.721,\n    \"DKK\": 6.985588,\n    \"DOP\": 61.582422,\n    \"DZD\": 139.935837,\n    \"EGP\": 54.145128,\n    \"ERN\": 15,\n    \"ETB\": 161.959015,\n    \"EUR\": 0.935268,\n    \"FJD\": 2.340768,\n    \"FKP\": 0.782578,\n    \"FOK\": 6.983173,\n    \"GBP\": 0.782579,\n    \"GEL\": 2.586682,\n    \"GGP\": 0.782578,\n    \"GHS\": 12.045278,\n    \"GIP\": 0.782578,\n    \"GMD\": 74.803711,\n    \"GNF\": 8924.947546,\n    \"GTQ\": 7.645016,\n    \"GYD\": 209.600948,\n    \"HKD\": 7.835059,\n    \"HNL\": 26.837564,\n    \"HRK\": 7.046698,\n    \"HTG\": 131.159724,\n    \"HUF\": 341.827205,\n    \"IDR\": 18434.013973,\n    \"ILS\": 3.321484,\n    \"IMP\": 0.782578,\n    \"INR\": 92.470696,\n    \"IQD\": 1513.882845,\n    \"IRR\": 1961999.763179,\n    \"ISK\": 127.316376,\n    \"JEP\": 0.782578,\n    \"JMD\": 158.519382,\n    \"JOD\": 0.709,\n    \"JPY\": 161.702652,\n    \"KES\": 130.359003,\n    \"KGS\": 87.473497,\n    \"KHR\": 4073.755275,\n    \"KID\": 1.547721,\n    \"KMF\": 460.116564,\n    \"KRW\": 1343.957739,\n    \"KWD\": 0.312418,\n    \"KYD\": 0.833333,\n    \"KZT\": 463.42231,\n    \"LAK\": 22431.823587,\n    \"LBP\": 89500,\n    \"LKR\": 333.179916,\n    \"LRD\": 161.40109,\n    \"LSL\": 17.748266,\n    \"LYD\": 6.534457,\n    \"MAD\": 10.331665,\n    \"MDL\": 18.67354,\n    \"MGA\": 4614.388922,\n    \"MKD\": 57.432054,\n    \"MMK\": 2095.764271,\n    \"MNT\": 3633.555204,\n    \"MOP\": 8.070111,\n    \"MRU\": 40.998061,\n    \"MUR\": 47.058206,\n    \"MVR\": 15.430426,\n    \"MWK\": 1744.602867,\n    \"MXN\": 20.062715,\n    \"MYR\": 4.185804,\n    \"MZN\": 63.781324,\n    \"NAD\": 17.748266,\n    \"NGN\": 1390.370563,\n    \"NIO\": 36.757313,\n    \"NOK\": 9.991784,\n    \"NPR\": 147.951813,\n    \"NZD\": 1.867264,\n    \"OMR\": 0.384497,\n    \"PAB\": 1,\n    \"PEN\": 3.47377,\n    \"PGK\": 4.514781,\n    \"PHP\": 64.16004,\n    \"PKR\": 276.809027,\n    \"PLN\": 4.147728,\n    \"PYG\": 6237.060197,\n    \"QAR\": 3.64,\n    \"RON\": 4.997267,\n    \"RSD\": 110.041288,\n    \"RUB\": 83.271046,\n    \"RWF\": 1482.379857,\n    \"SAR\": 3.75,\n    \"SBD\": 8.124993,\n    \"SCR\": 14.498144,\n    \"SDG\": 510.737015,\n    \"SEK\": 10.541115,\n    \"SGD\": 1.30217,\n    \"SHP\": 0.782578,\n    \"SLE\": 22.98233,\n    \"SLL\": 22982.330157,\n    \"SOS\": 571.195886,\n    \"SRD\": 37.516031,\n    \"SSP\": 6214.689221,\n    \"STN\": 22.913811,\n    \"SYP\": 121.581274,\n    \"SZL\": 17.748266,\n    \"THB\": 34.219354,\n    \"TJS\": 9.278666,\n    \"TMT\": 3.50001,\n    \"TND\": 3.111517,\n    \"TOP\": 2.450556,\n    \"TRY\": 51.397352,\n    \"TTD\": 6.756822,\n    \"TVD\": 1.547721,\n    \"TWD\": 33.11588,\n    \"TZS\": 2746.176035,\n    \"UAH\": 45.235438,\n    \"UGX\": 4069.584949,\n    \"UYU\": 41.688485,\n    \"UZS\": 12164.17011,\n    \"VES\": 947.4028,\n    \"VND\": 26026.397787,\n    \"VUV\": 123.016522,\n    \"WST\": 2.835639,\n    \"XAF\": 613.488751,\n    \"XCD\": 2.7,\n    \"XCG\": 1.79,\n    \"XDR\": 0.752411,\n    \"XOF\": 613.488751,\n    \"XPF\": 111.606157,\n    \"YER\": 236.178524,\n    \"ZAR\": 17.748291,\n    \"ZMW\": 21.994549,\n    \"ZWG\": 26.3451,\n    \"ZWL\": 26.3451\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Rate on a past date",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@2026-12-01/v1/currencies/usd.json",
+              "protocol": "https",
+              "host": [
+                "cdn",
+                "jsdelivr",
+                "net"
+              ],
+              "path": [
+                "npm",
+                "@fawazahmed0",
+                "currency-api@2026-12-01",
+                "v1",
+                "currencies",
+                "usd.json"
+              ]
+            },
+            "description": "Use this to check the dollar to shilling rate on the day an invoice was issued.Change the date in the address to look up another day.Data by Fawaz Ahmed's currency API."
+          },
+          "response": [
+            {
+              "name": "Rate on a past date",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@2026-12-01/v1/currencies/usd.json",
+                  "protocol": "https",
+                  "host": [
+                    "cdn",
+                    "jsdelivr",
+                    "net"
+                  ],
+                  "path": [
+                    "npm",
+                    "@fawazahmed0",
+                    "currency-api@2026-12-01",
+                    "v1",
+                    "currencies",
+                    "usd.json"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "200"
+                },
+                {
+                  "key": "date",
+                  "value": "Sat, 19 Dec 2026 16:07:20 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "2696"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "access-control-expose-headers",
+                  "value": "*"
+                },
+                {
+                  "key": "timing-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "public, max-age=604800, s-maxage=43200"
+                },
+                {
+                  "key": "cross-origin-resource-policy",
+                  "value": "cross-origin"
+                },
+                {
+                  "key": "x-content-type-options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "strict-transport-security",
+                  "value": "max-age=31536000; includeSubDomains; preload"
+                },
+                {
+                  "key": "x-jsd-version",
+                  "value": "2026.12.1"
+                },
+                {
+                  "key": "x-jsd-version-type",
+                  "value": "version"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"a88-c8e05d1fe93e9e98\""
+                },
+                {
+                  "key": "accept-ranges",
+                  "value": "bytes"
+                },
+                {
+                  "key": "x-served-by",
+                  "value": "cache-fra-eddf8230185-FRA, cache-toj-leto2350066-TOJ"
+                },
+                {
+                  "key": "x-cache",
+                  "value": "HIT, MISS"
+                },
+                {
+                  "key": "vary",
+                  "value": "Accept-Encoding"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.01,\"max_age\":604800}"
+                },
+                {
+                  "key": "age",
+                  "value": "35804"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "HIT"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=7%2BfVXZoOs3Gyg7d7y%2Fw%2FLEsRqTzkTWNnqtG%2BiJs7FfYl1gkLSk9tHNN4mPsBjHQf14F0tzWpVTaNf02QhstI7JVBtUsV0V8Ftf7%2BUq2k8y4iDqAtKntsMyki2tgxjZcYV%2Fk%3D\"}]}"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6c7a8e21963127e-MRS"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"date\": \"2026-12-01\",\n  \"usd\": {\n    \"1inch\": 17.72558853,\n    \"aave\": 0.010330948,\n    \"ada\": 6.70597489,\n    \"aed\": 3.6725,\n    \"afn\": 65.09201164,\n    \"akt\": 2.07079026,\n    \"algo\": 12.49667745,\n    \"all\": 82.2401714,\n    \"amd\": 360.03369772,\n    \"amp\": 2158.0042109,\n    \"ang\": 1.80326088,\n    \"aoa\": 916.07607603,\n    \"ape\": 14.08763733,\n    \"apt\": 2.62202295,\n    \"ar\": 0.43808898,\n    \"arb\": 8.6181999,\n    \"ars\": 1617.66809782,\n    \"atom\": 0.84311639,\n    \"ats\": 12.66967651,\n    \"aud\": 1.5084112,\n    \"avax\": 0.15302838,\n    \"awg\": 1.79,\n    \"axs\": 1.55138908,\n    \"azm\": 8499.87526297,\n    \"azn\": 1.69997505,\n    \"bake\": 4135.4229261,\n    \"bam\": 1.80081346,\n    \"bat\": 13.68415033,\n    \"bbd\": 2,\n    \"bch\": 0.0046350413,\n    \"bdt\": 125.69309898,\n    \"bef\": 37.14261197,\n    \"bgn\": 1.80081346,\n    \"bhd\": 0.376,\n    \"bif\": 3005.93160877,\n    \"bmd\": 1,\n    \"bnb\": 0.0017896887,\n    \"bnd\": 1.29292632,\n    \"bob\": 11.90944408,\n    \"brl\": 5.56418506,\n    \"bsd\": 1,\n    \"bsv\": 0.069498475,\n    \"bsw\": 3487.26062588,\n    \"btc\": 0.000016515108,\n    \"btg\": 3.16538608,\n    \"btn\": 92.49522556,\n    \"btt\": 3283595.14545355,\n    \"busd\": 1.00188538,\n    \"bwp\": 14.24631666,\n    \"byn\": 3.01689726,\n    \"byr\": 19651.47601278,\n    \"bzd\": 2.01379982,\n    \"cad\": 1.42686674,\n    \"cake\": 0.64270863,\n    \"cdf\": 2317.74917992,\n    \"celo\": 16.99023516,\n    \"cfx\": 29.63059208,\n    \"chf\": 0.84773936,\n    \"chz\": 114.21467943,\n    \"clp\": 1031.77116987,\n    \"cnh\": 6.66575605,\n    \"cny\": 6.66445593,\n    \"comp\": 0.055079153,\n    \"cop\": 3518.0487921,\n    \"crc\": 443.23019598,\n    \"cro\": 25.96354556,\n    \"crv\": 5.81762981,\n    \"cspr\": 581.72373798,\n    \"cuc\": 1.00262651,\n    \"cup\": 24.06935061,\n    \"cve\": 101.53014316,\n    \"cvx\": 0.87504425,\n    \"cyp\": 0.53888594,\n    \"czk\": 22.43520382,\n    \"dai\": 1.00281699,\n    \"dash\": 0.02777229,\n    \"dcr\": 0.097818077,\n    \"dem\": 1.80081346,\n    \"dfi\": 2185.28416805,\n    \"djf\": 178.07048148,\n    \"dkk\": 6.88130812,\n    \"doge\": 17.03982,\n    \"dop\": 60.8599731,\n    \"dot\": 1.49528795,\n    \"dydx\": 13.8312752,\n    \"dzd\": 137.58972489,\n    \"eek\": 14.40650765,\n    \"egld\": 0.43799673,\n    \"egp\": 53.94492049,\n    \"enj\": 53.24877824,\n    \"eos\": 16.0488828,\n    \"ern\": 15,\n    \"esp\": 153.19846195,\n    \"etb\": 163.49463411,\n    \"etc\": 0.1747073,\n    \"eth\": 0.00059269121,\n    \"eur\": 0.9207413,\n    \"eurc\": 0.92038515,\n    \"fei\": 1.00233086,\n    \"fil\": 1.92245613,\n    \"fim\": 5.47447917,\n    \"fjd\": 2.29653612,\n    \"fkp\": 0.76811533,\n    \"flow\": 69.37973701,\n    \"flr\": 203.36629802,\n    \"frax\": 1.00842908,\n    \"frf\": 6.03966701,\n    \"ftt\": 5.45169514,\n    \"gala\": 722.92912562,\n    \"gbp\": 0.76811533,\n    \"gel\": 2.58918393,\n    \"ggp\": 0.76811533,\n    \"ghc\": 119208.47806047,\n    \"ghs\": 11.92084781,\n    \"gip\": 0.76811533,\n    \"gmd\": 74.40492381,\n    \"gmx\": 0.11666638,\n    \"gnf\": 8870.46877598,\n    \"gno\": 0.011230079,\n    \"grd\": 313.74259799,\n    \"grt\": 60.77525117,\n    \"gt\": 0.13684885,\n    \"gtq\": 7.6462472,\n    \"gusd\": 1.00357582,\n    \"gyd\": 209.24959409,\n    \"hbar\": 19.51693842,\n    \"hkd\": 7.83837081,\n    \"hnl\": 26.88797266,\n    \"hnt\": 4.70963109,\n    \"hot\": 3071.20311004,\n    \"hrk\": 6.93732533,\n    \"ht\": 24.4630021,\n    \"htg\": 131.29006346,\n    \"huf\": 339.89907938,\n    \"icp\": 0.50647197,\n    \"idr\": 18375.92779885,\n    \"iep\": 0.7251427,\n    \"ils\": 3.25597286,\n    \"imp\": 0.76811533,\n    \"imx\": 10.77889817,\n    \"inj\": 0.16425481,\n    \"inr\": 92.49522556,\n    \"iqd\": 1516.40999135,\n    \"irr\": 1977110.42980989,\n    \"isk\": 126.1362413,\n    \"itl\": 1782.80375702,\n    \"jep\": 0.76811533,\n    \"jmd\": 158.38154666,\n    \"jod\": 0.709,\n    \"jpy\": 160.06664179,\n    \"kas\": 37.87922789,\n    \"kava\": 36.78022369,\n    \"kcs\": 0.16671606,\n    \"kda\": 185.84737469,\n    \"kes\": 130.16631556,\n    \"kgs\": 87.45890589,\n    \"khr\": 4075.76528342,\n    \"klay\": 35.10431057,\n    \"kmf\": 452.97502571,\n    \"knc\": 10.71097064,\n    \"kpw\": 902.36404577,\n    \"krw\": 1328.16542275,\n    \"ksm\": 0.40327693,\n    \"kwd\": 0.31160366,\n    \"kyd\": 0.83166069,\n    \"kzt\": 453.43224299,\n    \"lak\": 22620.52459816,\n    \"lbp\": 90271.08409933,\n    \"ldo\": 4.17172133,\n    \"leo\": 0.1074422,\n    \"link\": 0.10984188,\n    \"lkr\": 333.1443257,\n    \"lrc\": 163.46207496,\n    \"lrd\": 163.5437799,\n    \"lsl\": 17.45122869,\n    \"ltc\": 0.023234256,\n    \"ltl\": 3.17913556,\n    \"luf\": 37.14261197,\n    \"luna\": 31.84809816,\n    \"lunc\": 21675.43779298,\n    \"lvl\": 0.64709699,\n    \"lyd\": 6.49041826,\n    \"mad\": 10.09238298,\n    \"mana\": 17.71074765,\n    \"mbx\": 56.46271296,\n    \"mdl\": 18.49267072,\n    \"mga\": 4547.71728293,\n    \"mgf\": 22738.58641466,\n    \"mina\": 24.04866562,\n    \"mkd\": 56.67674059,\n    \"mkr\": 0.00081764464,\n    \"mmk\": 2099.59308539,\n    \"mnt\": 3612.39962642,\n    \"mop\": 8.07352193,\n    \"mro\": 407.43919784,\n    \"mru\": 40.74391978,\n    \"mtl\": 0.39527424,\n    \"mur\": 47.21256384,\n    \"mvr\": 15.43753182,\n    \"mwk\": 1734.41579369,\n    \"mxn\": 19.69335596,\n    \"mxv\": 2.19023827,\n    \"myr\": 4.13457588,\n    \"mzm\": 63869.0687221,\n    \"mzn\": 63.86906872,\n    \"nad\": 17.45122869,\n    \"near\": 0.31431248,\n    \"neo\": 0.64624012,\n    \"nexo\": 1.64546166,\n    \"nft\": 5610757.79939821,\n    \"ngn\": 1362.82385889,\n    \"nio\": 36.80187594,\n    \"nlg\": 2.02904681,\n    \"nok\": 9.84997335,\n    \"npr\": 148.06173232,\n    \"nzd\": 1.84341222,\n    \"okb\": 0.011575928,\n    \"omr\": 0.38462733,\n    \"one\": 7.81054509,\n    \"op\": 13.83538717,\n    \"ordi\": 0.38155665,\n    \"pab\": 1,\n    \"paxg\": 0.00027822945,\n    \"pen\": 3.47473332,\n    \"pepe\": 284745.44186719,\n    \"pgk\": 4.51003269,\n    \"php\": 63.91944367,\n    \"pi\": 20.73489057,\n    \"pkr\": 276.38862042,\n    \"pln\": 4.09544409,\n    \"pol\": 13.33570033,\n    \"pte\": 184.59205731,\n    \"pyg\": 6418.72573853,\n    \"qar\": 3.64,\n    \"qnt\": 0.0070177923,\n    \"qtum\": 1.49648412,\n    \"rol\": 49176.95092456,\n    \"ron\": 4.91769509,\n    \"rpl\": 0.79062184,\n    \"rsd\": 108.31586862,\n    \"rub\": 83.0413807,\n    \"rune\": 1.70860629,\n    \"rvn\": 1192.61177549,\n    \"rwf\": 1479.95117547,\n    \"sand\": 29.40815464,\n    \"sar\": 3.75,\n    \"sbd\": 8.15427698,\n    \"scr\": 14.11244788,\n    \"sdd\": 60022.82977625,\n    \"sdg\": 600.22829776,\n    \"sek\": 10.32477053,\n    \"sgd\": 1.29292632,\n    \"shib\": 270692.33630157,\n    \"shp\": 0.76811533,\n    \"sit\": 220.64644514,\n    \"skk\": 27.7382524,\n    \"sle\": 23.04902785,\n    \"sll\": 23049.02785153,\n    \"snx\": 6.84767933,\n    \"sol\": 0.013759324,\n    \"sos\": 570.58969832,\n    \"spl\": 0.16666667,\n    \"srd\": 37.29170537,\n    \"srg\": 37291.70536853,\n    \"ssp\": 6050.46767729,\n    \"std\": 22691.96816316,\n    \"stn\": 22.69196816,\n    \"stx\": 3.64108612,\n    \"sui\": 1.49259495,\n    \"svc\": 8.75,\n    \"syp\": 13036.14784399,\n    \"szl\": 17.45122869,\n    \"thb\": 33.94558368,\n    \"theta\": 7.46890055,\n    \"tjs\": 9.2923903,\n    \"tmm\": 17484.57158317,\n    \"tmt\": 3.49691432,\n    \"tnd\": 3.08470274,\n    \"top\": 2.40850569,\n    \"trl\": 50839088.63061801,\n    \"trx\": 3.4610002,\n    \"try\": 50.83908863,\n    \"ttd\": 6.78874331,\n    \"tusd\": 1.00388378,\n    \"tvd\": 1.5084112,\n    \"twd\": 32.93950752,\n    \"twt\": 3.38039208,\n    \"tzs\": 2688.88628365,\n    \"uah\": 45.13306465,\n    \"ugx\": 4309.71003613,\n    \"uni\": 0.20510242,\n    \"usd\": 1,\n    \"usdc\": 1.0027553,\n    \"usdd\": 1.00413619,\n    \"usdp\": 1.00558705,\n    \"usdt\": 1.00347682,\n    \"uyu\": 40.75034138,\n    \"uzs\": 12032.8105063,\n    \"val\": 1782.80375702,\n    \"veb\": 92639893006.01576,\n    \"ved\": 926.39893006,\n    \"vef\": 92639893.00601576,\n    \"ves\": 926.39893006,\n    \"vet\": 216.68084441,\n    \"vnd\": 26011.61242953,\n    \"vuv\": 121.66770225,\n    \"waves\": 6.32357067,\n    \"wemix\": 9.09434882,\n    \"woo\": 117.29973147,\n    \"wst\": 2.83998996,\n    \"xaf\": 603.96670095,\n    \"xag\": 0.023195564,\n    \"xau\": 0.0002770419,\n    \"xaut\": 0.00027803498,\n    \"xbt\": 0.0000164711,\n    \"xcd\": 2.70744844,\n    \"xcg\": 1.80326088,\n    \"xch\": 1.14114417,\n    \"xdc\": 38.5720413,\n    \"xdr\": 0.74572156,\n    \"xec\": 194008.25953242,\n    \"xem\": 2520.2052881,\n    \"xlm\": 8.01009335,\n    \"xmr\": 0.0026174379,\n    \"xof\": 603.96670095,\n    \"xpd\": 0.0011176571,\n    \"xpf\": 109.87366349,\n    \"xpt\": 0.000759791,\n    \"xrp\": 1.05678537,\n    \"xtz\": 4.39625798,\n    \"yer\": 236.59413697,\n    \"zar\": 17.45122869,\n    \"zec\": 0.0011960864,\n    \"zil\": 1130.98014614,\n    \"zmk\": 21073.87709254,\n    \"zmw\": 21.07387709,\n    \"zwd\": 361.9,\n    \"zwg\": 26.7179626,\n    \"zwl\": 66760.81971699\n  }\n}"
+            }
+          ]
+        }
+      ],
+      "description": "Exchange rate checks for invoicing international clients."
+    },
+    {
+      "name": "2. Holiday Desk",
+      "item": [
+        {
+          "name": "Next public holidays in UK",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://date.nager.at/api/v3/NextPublicHolidays/GB",
+              "protocol": "https",
+              "host": [
+                "date",
+                "nager",
+                "at"
+              ],
+              "path": [
+                "api",
+                "v3",
+                "NextPublicHolidays",
+                "GB"
+              ]
+            },
+            "description": "Use this before booking a meeting with a UK client, to avoid a public holiday.Data by Nager.Date."
+          },
+          "response": [
+            {
+              "name": "Next public holidays in UK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://date.nager.at/api/v3/NextPublicHolidays/GB",
+                  "protocol": "https",
+                  "host": [
+                    "date",
+                    "nager",
+                    "at"
+                  ],
+                  "path": [
+                    "api",
+                    "v3",
+                    "NextPublicHolidays",
+                    "GB"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "200"
+                },
+                {
+                  "key": "date",
+                  "value": "Sat, 19 Dec 2026 16:23:19 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                },
+                {
+                  "key": "api-supported-versions",
+                  "value": "3.0"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "public,max-age=86400"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "gzip"
+                },
+                {
+                  "key": "content-security-policy",
+                  "value": "default-src https: data: 'unsafe-inline' 'unsafe-eval'"
+                },
+                {
+                  "key": "permissions-policy",
+                  "value": "camera=(), microphone=(), geolocation=(), payment=()"
+                },
+                {
+                  "key": "referrer-policy",
+                  "value": "strict-origin-when-cross-origin"
+                },
+                {
+                  "key": "strict-transport-security",
+                  "value": "max-age=31536000; includeSubDomains; preload"
+                },
+                {
+                  "key": "vary",
+                  "value": "Accept-Encoding"
+                },
+                {
+                  "key": "x-content-type-options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "x-frame-options",
+                  "value": "SAMEORIGIN"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "last-modified",
+                  "value": "Sat, 19 Dec 2026 16:23:19 GMT"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "HIT"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://b.nel.cloudflare.com/report?s=v2%3AdysCMNQIMOnoWb6PImdkyQzoEKB7Rex4baEQ0WwPiuOcXMa0pWN033ZB%2FaPJ4t1CO3vdT7zTAJBiGpGcuIkM2HgfCjI%2BCZGVvshSxMNknJ5t3fXO4NhidrXkQ%2BPjs6fo\"}]}"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6c7c04cde7e13a1-LYS"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"date\": \"2026-12-25\",\n    \"localName\": \"Christmas Day\",\n    \"name\": \"Christmas Day\",\n    \"countryCode\": \"GB\",\n    \"fixed\": false,\n    \"global\": true,\n    \"counties\": null,\n    \"launchYear\": null,\n    \"types\": [\n      \"Public\"\n    ]\n  },\n  {\n    \"date\": \"2026-12-28\",\n    \"localName\": \"Boxing Day\",\n    \"name\": \"St. Stephen's Day\",\n    \"countryCode\": \"GB\",\n    \"fixed\": false,\n    \"global\": true,\n    \"counties\": null,\n    \"launchYear\": null,\n    \"types\": [\n      \"Public\"\n    ]\n  },\n  {\n    \"date\": \"2027-01-01\",\n    \"localName\": \"New Year's Day\",\n    \"name\": \"New Year's Day\",\n    \"countryCode\": \"GB\",\n    \"fixed\": false,\n    \"global\": false,\n    \"counties\": [\n      \"GB-ENG\",\n      \"GB-NIR\",\n      \"GB-SCT\",\n      \"GB-WLS\"\n    ],\n    \"launchYear\": null,\n    \"types\": [\n      \"Public\"\n    ]\n  },\n  {\n    \"date\": \"2027-01-02\",\n    \"localName\": \"2 January\",\n    \"name\": \"2 January\",\n    \"countryCode\": \"GB\",\n    \"fixed\": false,\n    \"global\": false,\n    \"counties\": [\n      \"GB-SCT\"\n    ],\n    \"launchYear\": null,\n    \"types\": [\n      \"Public\"\n    ]\n  },\n  {\n    \"date\": \"2027-03-17\",\n    \"localName\": \"Saint Patrick's Day\",\n    \"name\": \"Saint Patrick's Day\",\n    \"countryCode\": \"GB\",\n    \"fixed\": false,\n    \"global\": false,\n    \"counties\": [\n      \"GB-NIR\"\n    ],\n    \"launchYear\": null,\n    \"types\": [\n      \"Public\"\n    ]\n  },\n  {\n    \"date\": \"2027-03-26\",\n    \"localName\": \"Good Friday\",\n    \"name\": \"Good Friday\",\n    \"countryCode\": \"GB\",\n    \"fixed\": false,\n    \"global\": true,\n    \"counties\": null,\n    \"launchYear\": null,\n    \"types\": [\n      \"Public\"\n    ]\n  },\n  {\n    \"date\": \"2027-03-29\",\n    \"localName\": \"Easter Monday\",\n    \"name\": \"Easter Monday\",\n    \"countryCode\": \"GB\",\n    \"fixed\": false,\n    \"global\": false,\n    \"counties\": [\n      \"GB-ENG\",\n      \"GB-WLS\",\n      \"GB-NIR\"\n    ],\n    \"launchYear\": null,\n    \"types\": [\n      \"Public\"\n    ]\n  },\n  {\n    \"date\": \"2027-05-03\",\n    \"localName\": \"Early May Bank Holiday\",\n    \"name\": \"Early May Bank Holiday\",\n    \"countryCode\": \"GB\",\n    \"fixed\": false,\n    \"global\": true,\n    \"counties\": null,\n    \"launchYear\": null,\n    \"types\": [\n      \"Public\"\n    ]\n  },\n  {\n    \"date\": \"2027-05-31\",\n    \"localName\": \"Spring Bank Holiday\",\n    \"name\": \"Spring Bank Holiday\",\n    \"countryCode\": \"GB\",\n    \"fixed\": false,\n    \"global\": true,\n    \"counties\": null,\n    \"launchYear\": null,\n    \"types\": [\n      \"Public\"\n    ]\n  },\n  {\n    \"date\": \"2027-07-12\",\n    \"localName\": \"Battle of the Boyne\",\n    \"name\": \"Battle of the Boyne\",\n    \"countryCode\": \"GB\",\n    \"fixed\": false,\n    \"global\": false,\n    \"counties\": [\n      \"GB-NIR\"\n    ],\n    \"launchYear\": null,\n    \"types\": [\n      \"Public\"\n    ]\n  },\n  {\n    \"date\": \"2027-08-02\",\n    \"localName\": \"Summer Bank Holiday\",\n    \"name\": \"Summer Bank Holiday\",\n    \"countryCode\": \"GB\",\n    \"fixed\": false,\n    \"global\": false,\n    \"counties\": [\n      \"GB-SCT\"\n    ],\n    \"launchYear\": null,\n    \"types\": [\n      \"Public\"\n    ]\n  },\n  {\n    \"date\": \"2027-08-30\",\n    \"localName\": \"Summer Bank Holiday\",\n    \"name\": \"Summer Bank Holiday\",\n    \"countryCode\": \"GB\",\n    \"fixed\": false,\n    \"global\": false,\n    \"counties\": [\n      \"GB-ENG\",\n      \"GB-WLS\",\n      \"GB-NIR\"\n    ],\n    \"launchYear\": null,\n    \"types\": [\n      \"Public\"\n    ]\n  },\n  {\n    \"date\": \"2027-11-30\",\n    \"localName\": \"Saint Andrew's Day\",\n    \"name\": \"Saint Andrew's Day\",\n    \"countryCode\": \"GB\",\n    \"fixed\": false,\n    \"global\": false,\n    \"counties\": [\n      \"GB-SCT\"\n    ],\n    \"launchYear\": null,\n    \"types\": [\n      \"Public\"\n    ]\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "All public holidays in UK 2027",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://date.nager.at/api/v3/PublicHolidays/2027/GB",
+              "protocol": "https",
+              "host": [
+                "date",
+                "nager",
+                "at"
+              ],
+              "path": [
+                "api",
+                "v3",
+                "PublicHolidays",
+                "2027",
+                "GB"
+              ]
+            },
+            "description": "Use this to plan a full year of meetings and deadlines around a client's holidays.Data by Nager.Date."
+          },
+          "response": [
+            {
+              "name": "All public holidays in UK 2027",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://date.nager.at/api/v3/PublicHolidays/2027/GB",
+                  "protocol": "https",
+                  "host": [
+                    "date",
+                    "nager",
+                    "at"
+                  ],
+                  "path": [
+                    "api",
+                    "v3",
+                    "PublicHolidays",
+                    "2027",
+                    "GB"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "200"
+                },
+                {
+                  "key": "date",
+                  "value": "Sat, 19 Dec 2026 16:24:06 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                },
+                {
+                  "key": "api-supported-versions",
+                  "value": "3.0"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "public,max-age=604800"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "gzip"
+                },
+                {
+                  "key": "content-security-policy",
+                  "value": "default-src https: data: 'unsafe-inline' 'unsafe-eval'"
+                },
+                {
+                  "key": "permissions-policy",
+                  "value": "camera=(), microphone=(), geolocation=(), payment=()"
+                },
+                {
+                  "key": "referrer-policy",
+                  "value": "strict-origin-when-cross-origin"
+                },
+                {
+                  "key": "strict-transport-security",
+                  "value": "max-age=31536000; includeSubDomains; preload"
+                },
+                {
+                  "key": "vary",
+                  "value": "Accept-Encoding"
+                },
+                {
+                  "key": "x-content-type-options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "x-frame-options",
+                  "value": "SAMEORIGIN"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "age",
+                  "value": "131210"
+                },
+                {
+                  "key": "last-modified",
+                  "value": "Sat, 19 Dec 2026 16:23:53 GMT"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "HIT"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://b.nel.cloudflare.com/report?s=v2%3ALLl1GJLRoZQi3kXKMFN31oa4U5jx5%2FOR3f59dDF%2BkL%2Bnq88qGcjz77hnODpHbyAdV2Oo%2FLArrWIG0uvOuvqtQ3IiX%2Fu8fVEaL%2F0HFZJpWN4shPjryuufUMgogivodMsN\"}]}"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6c7c1739f9f13a1-LYS"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"date\": \"2027-01-01\",\n    \"localName\": \"New Year's Day\",\n    \"name\": \"New Year's Day\",\n    \"countryCode\": \"GB\",\n    \"fixed\": false,\n    \"global\": false,\n    \"counties\": [\n      \"GB-ENG\",\n      \"GB-NIR\",\n      \"GB-SCT\",\n      \"GB-WLS\"\n    ],\n    \"launchYear\": null,\n    \"types\": [\n      \"Public\"\n    ]\n  },\n  {\n    \"date\": \"2027-01-02\",\n    \"localName\": \"2 January\",\n    \"name\": \"2 January\",\n    \"countryCode\": \"GB\",\n    \"fixed\": false,\n    \"global\": false,\n    \"counties\": [\n      \"GB-SCT\"\n    ],\n    \"launchYear\": null,\n    \"types\": [\n      \"Public\"\n    ]\n  },\n  {\n    \"date\": \"2027-03-17\",\n    \"localName\": \"Saint Patrick's Day\",\n    \"name\": \"Saint Patrick's Day\",\n    \"countryCode\": \"GB\",\n    \"fixed\": false,\n    \"global\": false,\n    \"counties\": [\n      \"GB-NIR\"\n    ],\n    \"launchYear\": null,\n    \"types\": [\n      \"Public\"\n    ]\n  },\n  {\n    \"date\": \"2027-03-26\",\n    \"localName\": \"Good Friday\",\n    \"name\": \"Good Friday\",\n    \"countryCode\": \"GB\",\n    \"fixed\": false,\n    \"global\": true,\n    \"counties\": null,\n    \"launchYear\": null,\n    \"types\": [\n      \"Public\"\n    ]\n  },\n  {\n    \"date\": \"2027-03-29\",\n    \"localName\": \"Easter Monday\",\n    \"name\": \"Easter Monday\",\n    \"countryCode\": \"GB\",\n    \"fixed\": false,\n    \"global\": false,\n    \"counties\": [\n      \"GB-ENG\",\n      \"GB-WLS\",\n      \"GB-NIR\"\n    ],\n    \"launchYear\": null,\n    \"types\": [\n      \"Public\"\n    ]\n  },\n  {\n    \"date\": \"2027-05-03\",\n    \"localName\": \"Early May Bank Holiday\",\n    \"name\": \"Early May Bank Holiday\",\n    \"countryCode\": \"GB\",\n    \"fixed\": false,\n    \"global\": true,\n    \"counties\": null,\n    \"launchYear\": null,\n    \"types\": [\n      \"Public\"\n    ]\n  },\n  {\n    \"date\": \"2027-05-31\",\n    \"localName\": \"Spring Bank Holiday\",\n    \"name\": \"Spring Bank Holiday\",\n    \"countryCode\": \"GB\",\n    \"fixed\": false,\n    \"global\": true,\n    \"counties\": null,\n    \"launchYear\": null,\n    \"types\": [\n      \"Public\"\n    ]\n  },\n  {\n    \"date\": \"2027-07-12\",\n    \"localName\": \"Battle of the Boyne\",\n    \"name\": \"Battle of the Boyne\",\n    \"countryCode\": \"GB\",\n    \"fixed\": false,\n    \"global\": false,\n    \"counties\": [\n      \"GB-NIR\"\n    ],\n    \"launchYear\": null,\n    \"types\": [\n      \"Public\"\n    ]\n  },\n  {\n    \"date\": \"2027-08-02\",\n    \"localName\": \"Summer Bank Holiday\",\n    \"name\": \"Summer Bank Holiday\",\n    \"countryCode\": \"GB\",\n    \"fixed\": false,\n    \"global\": false,\n    \"counties\": [\n      \"GB-SCT\"\n    ],\n    \"launchYear\": null,\n    \"types\": [\n      \"Public\"\n    ]\n  },\n  {\n    \"date\": \"2027-08-30\",\n    \"localName\": \"Summer Bank Holiday\",\n    \"name\": \"Summer Bank Holiday\",\n    \"countryCode\": \"GB\",\n    \"fixed\": false,\n    \"global\": false,\n    \"counties\": [\n      \"GB-ENG\",\n      \"GB-WLS\",\n      \"GB-NIR\"\n    ],\n    \"launchYear\": null,\n    \"types\": [\n      \"Public\"\n    ]\n  },\n  {\n    \"date\": \"2027-11-30\",\n    \"localName\": \"Saint Andrew's Day\",\n    \"name\": \"Saint Andrew's Day\",\n    \"countryCode\": \"GB\",\n    \"fixed\": false,\n    \"global\": false,\n    \"counties\": [\n      \"GB-SCT\"\n    ],\n    \"launchYear\": null,\n    \"types\": [\n      \"Public\"\n    ]\n  },\n  {\n    \"date\": \"2027-12-27\",\n    \"localName\": \"Christmas Day\",\n    \"name\": \"Christmas Day\",\n    \"countryCode\": \"GB\",\n    \"fixed\": false,\n    \"global\": true,\n    \"counties\": null,\n    \"launchYear\": null,\n    \"types\": [\n      \"Public\"\n    ]\n  },\n  {\n    \"date\": \"2027-12-28\",\n    \"localName\": \"Boxing Day\",\n    \"name\": \"St. Stephen's Day\",\n    \"countryCode\": \"GB\",\n    \"fixed\": false,\n    \"global\": true,\n    \"counties\": null,\n    \"launchYear\": null,\n    \"types\": [\n      \"Public\"\n    ]\n  }\n]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Time and Weather Desk",
+      "item": [
+        {
+          "name": "London time and weather",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.open-meteo.com/v1/forecast?latitude=51.5&longitude=-0.12&current=temperature_2m&timezone=auto",
+              "protocol": "https",
+              "host": [
+                "api",
+                "open-meteo",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "forecast"
+              ],
+              "query": [
+                {
+                  "key": "latitude",
+                  "value": "51.5"
+                },
+                {
+                  "key": "longitude",
+                  "value": "-0.12"
+                },
+                {
+                  "key": "current",
+                  "value": "temperature_2m"
+                },
+                {
+                  "key": "timezone",
+                  "value": "auto"
+                }
+              ]
+            },
+            "description": "Use to check the local time zone and temperature for a london client before a call or trip.Data by Open-Meteo."
+          },
+          "response": [
+            {
+              "name": "London time and weather",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://api.open-meteo.com/v1/forecast?latitude=51.5&longitude=-0.12&current=temperature_2m&timezone=auto",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "open-meteo",
+                    "com"
+                  ],
+                  "path": [
+                    "v1",
+                    "forecast"
+                  ],
+                  "query": [
+                    {
+                      "key": "latitude",
+                      "value": "51.5"
+                    },
+                    {
+                      "key": "longitude",
+                      "value": "-0.12"
+                    },
+                    {
+                      "key": "current",
+                      "value": "temperature_2m"
+                    },
+                    {
+                      "key": "timezone",
+                      "value": "auto"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Sat, 19 Dec 2026 16:26:45 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "X-RateLimit-Cost",
+                  "value": "1.0"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "600.0"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "599.0"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1797697643"
+                },
+                {
+                  "key": "X-RateLimit-Window",
+                  "value": "60"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "deflate"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"latitude\": 51.49349,\n  \"longitude\": -0.13172913,\n  \"generationtime_ms\": 0.02288818359375,\n  \"utc_offset_seconds\": 0,\n  \"timezone\": \"Europe/London\",\n  \"timezone_abbreviation\": \"GMT\",\n  \"elevation\": 1,\n  \"current_units\": {\n    \"time\": \"iso8601\",\n    \"interval\": \"seconds\",\n    \"temperature_2m\": \"°C\"\n  },\n  \"current\": {\n    \"time\": \"2026-12-19T16:15\",\n    \"interval\": 900,\n    \"temperature_2m\": 8.1\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "New York time and weather",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.open-meteo.com/v1/forecast?latitude=40.71&longitude=-74.01&current=temperature_2m&timezone=auto",
+              "protocol": "https",
+              "host": [
+                "api",
+                "open-meteo",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "forecast"
+              ],
+              "query": [
+                {
+                  "key": "latitude",
+                  "value": "40.71"
+                },
+                {
+                  "key": "longitude",
+                  "value": "-74.01"
+                },
+                {
+                  "key": "current",
+                  "value": "temperature_2m"
+                },
+                {
+                  "key": "timezone",
+                  "value": "auto"
+                }
+              ]
+            },
+            "description": "Use to check the local time zone and temperature for a New York client.Data by Open-Meteo."
+          },
+          "response": [
+            {
+              "name": "New York time and weather",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://api.open-meteo.com/v1/forecast?latitude=40.71&longitude=-74.01&current=temperature_2m&timezone=auto",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "open-meteo",
+                    "com"
+                  ],
+                  "path": [
+                    "v1",
+                    "forecast"
+                  ],
+                  "query": [
+                    {
+                      "key": "latitude",
+                      "value": "40.71"
+                    },
+                    {
+                      "key": "longitude",
+                      "value": "-74.01"
+                    },
+                    {
+                      "key": "current",
+                      "value": "temperature_2m"
+                    },
+                    {
+                      "key": "timezone",
+                      "value": "auto"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Sat, 19 Dec 2026 16:27:49 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "X-RateLimit-Cost",
+                  "value": "1.0"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "600.0"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "599.0"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1797697703"
+                },
+                {
+                  "key": "X-RateLimit-Window",
+                  "value": "60"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "deflate"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"latitude\": 40.710335,\n  \"longitude\": -73.99308,\n  \"generationtime_ms\": 3.997683525085449,\n  \"utc_offset_seconds\": -18000,\n  \"timezone\": \"America/New_York\",\n  \"timezone_abbreviation\": \"GMT-5\",\n  \"elevation\": 27,\n  \"current_units\": {\n    \"time\": \"iso8601\",\n    \"interval\": \"seconds\",\n    \"temperature_2m\": \"°C\"\n  },\n  \"current\": {\n    \"time\": \"2026-12-19T11:15\",\n    \"interval\": 900,\n    \"temperature_2m\": 3.7\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Dubai time and weather",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.open-meteo.com/v1/forecast?latitude=25.2&longitude=55.27&current=temperature_2m&timezone=auto",
+              "protocol": "https",
+              "host": [
+                "api",
+                "open-meteo",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "forecast"
+              ],
+              "query": [
+                {
+                  "key": "latitude",
+                  "value": "25.2"
+                },
+                {
+                  "key": "longitude",
+                  "value": "55.27"
+                },
+                {
+                  "key": "current",
+                  "value": "temperature_2m"
+                },
+                {
+                  "key": "timezone",
+                  "value": "auto"
+                }
+              ]
+            },
+            "description": "Use this to check the local time zone and temperature for a Dubai client.Data by Open-Meteo."
+          },
+          "response": [
+            {
+              "name": "Dubai time and weather",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://api.open-meteo.com/v1/forecast?latitude=25.2&longitude=55.27&current=temperature_2m&timezone=auto",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "open-meteo",
+                    "com"
+                  ],
+                  "path": [
+                    "v1",
+                    "forecast"
+                  ],
+                  "query": [
+                    {
+                      "key": "latitude",
+                      "value": "25.2"
+                    },
+                    {
+                      "key": "longitude",
+                      "value": "55.27"
+                    },
+                    {
+                      "key": "current",
+                      "value": "temperature_2m"
+                    },
+                    {
+                      "key": "timezone",
+                      "value": "auto"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Sat, 19 Dec 2026 16:36:21 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "X-RateLimit-Cost",
+                  "value": "1.0"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "600.0"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "599.0"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1797698183"
+                },
+                {
+                  "key": "X-RateLimit-Window",
+                  "value": "60"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "deflate"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"latitude\": 25.219162,\n  \"longitude\": 55.260906,\n  \"generationtime_ms\": 0.028133392333984375,\n  \"utc_offset_seconds\": 14400,\n  \"timezone\": \"Asia/Dubai\",\n  \"timezone_abbreviation\": \"GMT+4\",\n  \"elevation\": 0,\n  \"current_units\": {\n    \"time\": \"iso8601\",\n    \"interval\": \"seconds\",\n    \"temperature_2m\": \"°C\"\n  },\n  \"current\": {\n    \"time\": \"2026-12-19T20:30\",\n    \"interval\": 900,\n    \"temperature_2m\": 21.9\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Task Desk",
+      "item": [
+        {
+          "name": "Add a new task",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Send invoice to UK client\",\r\n  \"body\": \"Due Friday\",\r\n  \"userId\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts"
+              ]
+            },
+            "description": "Practice request that creates a new task.Uses the POST method.Practice data by JSONPlaceholder."
+          },
+          "response": [
+            {
+              "name": "Add a new task",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"title\": \"Send invoice to UK client\",\r\n  \"body\": \"Due Friday\",\r\n  \"userId\": 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://jsonplaceholder.typicode.com/posts",
+                  "protocol": "https",
+                  "host": [
+                    "jsonplaceholder",
+                    "typicode",
+                    "com"
+                  ],
+                  "path": [
+                    "posts"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "201"
+                },
+                {
+                  "key": "date",
+                  "value": "Sat, 19 Dec 2026 16:54:35 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "94"
+                },
+                {
+                  "key": "location",
+                  "value": "https://jsonplaceholder.typicode.com/posts/101"
+                },
+                {
+                  "key": "access-control-allow-credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "access-control-expose-headers",
+                  "value": "Location"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"5e-MrJmcq7bnlt+qHCKmJJJ58tA30E\""
+                },
+                {
+                  "key": "expires",
+                  "value": "-1"
+                },
+                {
+                  "key": "pragma",
+                  "value": "no-cache"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin, X-HTTP-Method-Override, Accept-Encoding"
+                },
+                {
+                  "key": "x-content-type-options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "x-ratelimit-limit",
+                  "value": "3600000"
+                },
+                {
+                  "key": "x-ratelimit-remaining",
+                  "value": "3599999"
+                },
+                {
+                  "key": "x-ratelimit-reset",
+                  "value": "1797699619"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=jaijk2vLD%2BDrk7h1Ybx8u02PlUAcTCObyNSlyTwBiz23vtViA8UkwBfRZ0uj7kDWDpxd55hg1ujDrqo%2FCij9JvMZkXDd0dSOIuF1bD%2B1pr1AhdF8OW5bibE6TqDgsbR4%2FBpQMl73x8TkpZCC54RH\"}]}"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6c7ee1578d627b9-LYS"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"title\": \"Send invoice to UK client\",\n  \"body\": \"Due Friday\",\n  \"userId\": 1,\n  \"id\": 101\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update a task",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"id\": 1,\r\n  \"title\": \"Send invoice to UK client (done)\",\r\n  \"body\": \"Paid\",\r\n  \"userId\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts/1",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            },
+            "description": "Practice a request that changes an existing task.Uses the PUT method.Practice data by JSONPlaceholder."
+          },
+          "response": [
+            {
+              "name": "Update a task",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"id\": 1,\r\n  \"title\": \"Send invoice to UK client (done)\",\r\n  \"body\": \"Paid\",\r\n  \"userId\": 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://jsonplaceholder.typicode.com/posts/1",
+                  "protocol": "https",
+                  "host": [
+                    "jsonplaceholder",
+                    "typicode",
+                    "com"
+                  ],
+                  "path": [
+                    "posts",
+                    "1"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "200"
+                },
+                {
+                  "key": "date",
+                  "value": "Sat, 19 Dec 2026 16:56:06 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "access-control-allow-credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"5d-5vD0yUPvwPuYpb1DfoqIlkyoKDs\""
+                },
+                {
+                  "key": "expires",
+                  "value": "-1"
+                },
+                {
+                  "key": "pragma",
+                  "value": "no-cache"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin, Accept-Encoding"
+                },
+                {
+                  "key": "x-content-type-options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "x-ratelimit-limit",
+                  "value": "3600000"
+                },
+                {
+                  "key": "x-ratelimit-remaining",
+                  "value": "3599998"
+                },
+                {
+                  "key": "x-ratelimit-reset",
+                  "value": "1797699619"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=94FK4mK8QYu5XWNfdjYC7JqOqGyiFU7I1ZxGJwwVDAQ2jBwzzlw9729shoxWGjh2P5Ga2VyDaR1nykuCENOOe6XE1BHL9tOTfAC7HyJ%2BP1mG2jS6WM7GPtNC%2BFNMGe1AG4kZKKW2YH8KoUMFcm5A\"}]}"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6c7f04e899ee7f3-LYS"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 1,\n  \"title\": \"Send invoice to UK client (done)\",\n  \"body\": \"Paid\",\n  \"userId\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete a task",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts/1",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            },
+            "description": "Practice request that removes a task.Uses the DELETE method.Practice data by JSONPlaceholder."
+          },
+          "response": [
+            {
+              "name": "Delete a task",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "https://jsonplaceholder.typicode.com/posts/1",
+                  "protocol": "https",
+                  "host": [
+                    "jsonplaceholder",
+                    "typicode",
+                    "com"
+                  ],
+                  "path": [
+                    "posts",
+                    "1"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "200"
+                },
+                {
+                  "key": "date",
+                  "value": "Sat, 19 Dec 2026 16:56:57 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "2"
+                },
+                {
+                  "key": "access-control-allow-credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"2-vyGp6PvFo4RvsFtPoIWeCReyIC8\""
+                },
+                {
+                  "key": "expires",
+                  "value": "-1"
+                },
+                {
+                  "key": "pragma",
+                  "value": "no-cache"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin, Accept-Encoding"
+                },
+                {
+                  "key": "x-content-type-options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "x-ratelimit-limit",
+                  "value": "3600000"
+                },
+                {
+                  "key": "x-ratelimit-remaining",
+                  "value": "3599997"
+                },
+                {
+                  "key": "x-ratelimit-reset",
+                  "value": "1797699619"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=wHk3JmEeoMsUdVc%2BWbFQo%2FB1YcKJzBbpG64IY9hbLbe3JJOwI%2F2jnOUXBSQUwRHw9X1YTQhHAXeHgY0EkuwE6bovKdXGq0V9MA%2BvtHRLDvhwLeq1HknJh37NKqmxMeGUseHPybbrmlJDwE5KNI3R\"}]}"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6c7f18d7e1ae7f3-LYS"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
